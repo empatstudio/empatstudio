@@ -383,7 +383,7 @@
 .studio-team h2 em{color:var(--sand)}
 .team-members{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}
 .team-members img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 32%;border-radius:28px;filter:saturate(.58) sepia(.12) contrast(.95)}
-.team-members .team-illustration{object-position:center top}
+.team-members .team-auguste,.team-members .team-illustration{object-position:center top}
 .team-partners{margin:clamp(32px,3vw,48px) 0 0;padding-top:24px;border-top:1px solid #ffffff40;text-wrap:balance}
 .team-partners strong{color:var(--sand);font-weight:600;white-space:nowrap}
 .team-members h3{margin:24px 0 8px;line-height:1.15;letter-spacing:-.04em;font-size:clamp(1.35rem,2.35vw,2rem)}
