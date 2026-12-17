@@ -1,6 +1,24 @@
 const toggle = document.querySelector('[data-menu-toggle]');
 const menu = document.getElementById('mobile-menu');
 
+document.querySelectorAll('.service-menu').forEach(group => {
+  const close = () => { group.open = false; };
+  const dismissOutside = event => {
+    if (group.open && !group.contains(event.target)) close();
+  };
+  document.addEventListener('click', dismissOutside);
+  document.addEventListener('focusin', dismissOutside);
+  group.addEventListener('keydown', event => {
+    if (group.open && event.key === 'Escape') {
+      event.preventDefault();
+      close();
+      group.querySelector('summary').focus();
+    }
+  });
+  menu?.addEventListener('close', close);
+  window.matchMedia('(min-width: 901px)').addEventListener('change', close);
+});
+
 if (menu && toggle) {
   toggle.addEventListener('click', () => {
     menu.showModal();
@@ -17,18 +35,6 @@ if (menu && toggle) {
 }
 
 document.querySelectorAll('.contact-form').forEach(form => {
-  const service = form.elements.namedItem('paslauga');
-  const message = form.elements.namedItem('zinute');
-  if (service && message && service.querySelector('[data-prompt]')) {
-    const defaultPrompt = message.placeholder;
-    const updatePrompt = () => {
-      message.placeholder = service.selectedOptions[0]?.dataset.prompt || defaultPrompt;
-    };
-    service.addEventListener('change', updatePrompt);
-    window.addEventListener('pageshow', updatePrompt);
-    updatePrompt();
-  }
-
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const button = form.querySelector('[type="submit"]');
@@ -40,6 +46,11 @@ document.querySelectorAll('.contact-form').forEach(form => {
     try {
       const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))), signal: AbortSignal.timeout(18000) });
       const result = await response.json();
+      if (response.status === 429) {
+        status.textContent = 'Gavome kelias užklausas iš eilės. Tavo žinutė liko formoje. Pabandyk po kelių minučių arba parašyk info.empatstudio@gmail.com.';
+        button.disabled = false;
+        return;
+      }
       if (!response.ok || result.ok !== true) throw new Error(result.error || 'Nepavyko išsiųsti.');
       window.location.assign('/aciu/');
     } catch {

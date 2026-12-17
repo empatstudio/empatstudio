@@ -27,21 +27,37 @@ const activeSection = (route) => {
 
 const navLink = (href, label, key, active) => `<a href="${href}"${key === active ? ' aria-current="page"' : ''}>${label}</a>`;
 
+const services = [
+  ['/svetainiu-kurimas/', 'Svetainių kūrimas'],
+  ['/verslo-procesu-automatizavimas/', 'Procesų automatizavimas'],
+  ['/web-dizainas/', 'Web dizainas'],
+  ['/svetaines-auditas/', 'Svetainės auditas'],
+  ['/seo-paslaugos/', 'SEO paslaugos'],
+  ['/brandingo-kurimas/', 'Brandingo kūrimas'],
+  ['/marketingo-paslaugos/', 'Marketingo paslaugos'],
+  ['/paslaugos/', 'Visos paslaugos <span aria-hidden="true">→</span>']
+];
+
 const header = (route) => {
   const active = activeSection(route);
   const contactHref = route === '/kontaktai/' ? '#kontaktine-forma' : '/kontaktai/';
   const links = [
-    ['/paslaugos/', 'Paslaugos', 'services'],
     ['/verslo-procesu-automatizavimas/', 'Automatizacijos', 'automation'],
     ['/darbai/', 'Portfolio', 'work'],
     ['/apie/', 'Apie', 'about'],
-    ['/#atsiliepimai', 'Atsiliepimai', 'reviews'],
-    ['/naudingi-patarimai/', 'Naudingi patarimai', 'knowledge']
+    ['/#atsiliepimai', 'Atsiliepimai', 'reviews']
   ];
-  const mobileLinks = [...links, [contactHref, 'Kontaktai', 'contact']];
+  const mobileLinks = [...links, ['/naudingi-patarimai/', 'Naudingi patarimai', 'knowledge'], [contactHref, 'Kontaktai', 'contact']];
+  const serviceMenu = (mobile = false) => `<details class="service-menu${['services', 'marketing'].includes(active) ? ' is-current' : ''}">
+        <summary>${mobile ? '<span aria-hidden="true">01</span>' : ''}<span>Paslaugos</span></summary>
+        <div class="service-links">
+          ${services.map(([href, label]) => navLink(href, label, href, route)).join('\n          ')}
+        </div>
+      </details>`;
   return `<header class="site-header" id="top" data-header>
     <a class="brand" href="/" aria-label="empat.studio pradžia"><img src="/assets/logo-dark.svg" alt="empat.studio" width="150" height="50"></a>
     <nav class="desktop-nav" id="primary-navigation" aria-label="Pagrindinė navigacija">
+      ${serviceMenu()}
       ${links.map(args => navLink(...args, active)).join('\n      ')}
     </nav>
     <a class="button button-small header-cta" href="${contactHref}">Nemokamas pokalbis</a>
@@ -54,7 +70,8 @@ const header = (route) => {
           <button type="button" aria-label="Uždaryti meniu" data-menu-close autofocus></button>
         </div>
         <nav aria-label="Pagrindinė navigacija">
-          ${mobileLinks.map(([href, label, key], i) => navLink(href, `<span aria-hidden="true">0${i + 1}</span><span>${label}</span>`, key, active)).join('\n          ')}
+          ${serviceMenu(true)}
+          ${mobileLinks.map(([href, label, key], i) => navLink(href, `<span aria-hidden="true">0${i + 2}</span><span>${label}</span>`, key, active)).join('\n          ')}
         </nav>
         <div class="mobile-menu-bottom">
           <div>
@@ -128,7 +145,7 @@ const serviceProof = (proof) => `<section class="service-testimonial section" ar
 </section>`;
 
 const breadcrumbSchema = (page) => {
-  if (page.route === '/') return null;
+  if (!page.article && page.parent?.route !== '/darbai/') return null;
   const items = [{ name: 'Pradžia', url: `${siteUrl}/` }];
   if (page.parent) items.push({ name: page.parent.name, url: `${siteUrl}${page.parent.route}` });
   items.push({ name: page.label, url: `${siteUrl}${page.route}` });

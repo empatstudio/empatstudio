@@ -21,7 +21,11 @@ for (const file of files) {
   if (/[·•∙⋅‧●]|&(?:middot|bull|#183|#8226|#xb7|#x2022);/i.test(html)) issues.push(`${label}: use a dash instead of a dot separator`);
   if (/\/zinios(?:\/|["'?#])/.test(html)) issues.push(`${label}: outdated tips URL`);
   if (extname(file) !== '.html') continue;
+  const isDetail = /[\\/](?:darbai|naudingi-patarimai)[\\/][^\\/]+[\\/]index\.html$/.test(file);
   const checks = [
+    ['breadcrumbs', /class="breadcrumb"/g, Number(isDetail)],
+    ['breadcrumb schema', /"@type":\s*"BreadcrumbList"/g, Number(isDetail)],
+    ['service menus', /<details class="service-menu\b/g, 2],
     ['H1', /<h1\b/gi, 1], ['main', /<main\b/gi, 1], ['footer', /<footer class="site-footer"/gi, 1],
     ['mobile menu', /data-menu-toggle/gi, 1], ['skip link', /class="skip-link"/gi, 1],
     ['menu close button', /data-menu-close/gi, 1],
@@ -34,6 +38,22 @@ for (const file of files) {
     if (actual !== expected) issues.push(`${label}: ${name} count ${actual}, expected ${expected}`);
   }
   if (/href="#"/i.test(html)) issues.push(`${label}: empty hash link`);
+  const desktop = html.match(/<nav class="desktop-nav"[^]*?<\/nav>/)?.[0] || '';
+  const mobile = html.match(/<dialog class="mobile-menu"[^]*?<\/dialog>/)?.[0] || '';
+  for (const nav of [desktop, mobile]) {
+    const services = nav.match(/<div class="service-links">[^]*?<\/div>/)?.[0] || '';
+    if (count(services, /<a href=/g) !== 8 || !services.includes('href="/paslaugos/"')) {
+      issues.push(`${label}: incomplete service menu`);
+    }
+  }
+  const tipsLink = 'href="/naudingi-patarimai/"';
+  if (desktop.includes(tipsLink) || !mobile.includes(tipsLink)) issues.push(`${label}: misplaced tips link`);
+  if ([join(dist, 'index.html'), join(dist, 'kontaktai', 'index.html')].includes(file)) {
+    const form = html.match(/<form class="contact-form"[^]*?<\/form>/)?.[0] || '';
+    for (const field of ['name="_honey"', 'class="phone-label"', 'Dominanti paslauga', 'name="zinute"']) {
+      if (!form.includes(field)) issues.push(`${label}: missing contact field ${field}`);
+    }
+  }
   if (file === join(dist, 'index.html')) {
     const slides = count(html, /data-review-slide/g);
     const controls = [...html.matchAll(/data-review-dot="(\d+)"/g)];
