@@ -6,7 +6,13 @@ const root = resolve(process.argv[2] || '.');
 const port = Number(process.argv[3] || 4173);
 const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.svg':'image/svg+xml', '.jpg':'image/jpeg', '.xml':'application/xml', '.txt':'text/plain; charset=utf-8' };
 const server = createServer((req, res) => {
-  const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  const url = new URL(req.url, 'http://localhost');
+  if (/^\/zinios(?:\/[a-z0-9-]+)?\/?$/.test(url.pathname)) {
+    const path = url.pathname.replace(/^\/zinios/, '/naudingi-patarimai').replace(/\/?$/, '/');
+    res.writeHead(308, { Location: path + url.search });
+    return res.end();
+  }
+  const pathname = decodeURIComponent(url.pathname);
   let file = join(root, pathname === '/' ? 'index.html' : pathname);
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
   if (!existsSync(file)) { res.writeHead(404); res.end('404'); return; }

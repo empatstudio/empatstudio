@@ -40,7 +40,22 @@
         </div>
         <div class="form-grid">
           <label>Telefonas <span>(nebūtina)</span><input type="tel" name="telefonas" autocomplete="tel"></label>
-          <label>Ko reikia?<select name="paslauga" required><option value="">Pasirink</option><option>Svetainės kūrimo</option><option>UX/UI dizaino</option><option>Brandingo</option><option>SEO arba svetainės audito</option><option>Marketingo strategijos</option><option>Google arba Meta reklamos</option><option>Reels arba turinio</option><option>Potencialių klientų pritraukimo</option><option>Procesų automatizavimo</option><option>Dar nežinau</option></select></label>
+          <label>Ko reikia?<select name="paslauga" required>
+          <option value="">Pasirink</option>
+          <option data-prompt="Ką komandai tenka kartoti rankomis ir kokius įrankius naudojate?">Procesų automatizavimo</option>
+          <option data-prompt="Kokias sistemas norėtum sujungti? Kokius duomenis reikia perduoti?">Sistemų integracijos</option>
+          <option data-prompt="Ką lankytojas turėtų galėti atlikti svetainėje? Kur toliau turėtų keliauti duomenys?">Individualios svetainės</option>
+          <option data-prompt="Kuo prekiauji ir kaip dabar tvarkai užsakymus bei prekių likučius?">El. parduotuvės</option>
+          <option data-prompt="Koks tavo svetainės adresas ir ką norėtum joje pakeisti?">Esamos svetainės tobulinimo</option>
+          <option>UX/UI dizaino</option>
+          <option>Brandingo</option>
+          <option>SEO arba svetainės audito</option>
+          <option>Marketingo strategijos</option>
+          <option>Google arba Meta reklamos</option>
+          <option>Reels arba turinio</option>
+          <option>Potencialių klientų pritraukimo</option>
+          <option>Dar nežinau</option>
+        </select></label>
         </div>
         <label>Papasakok, kuo galime padėti<textarea name="zinute" rows="5" placeholder="Ką norėtum sukurti ar pakeisti? Gali parašyti savais žodžiais." required></textarea></label>
         <label class="form-consent"><input type="checkbox" name="privatumas" value="sutinku" required><span>Susipažinau su <a href="/privatumo-politika/">privatumo politika</a> ir sutinku, kad su manimi būtų susisiekta dėl užklausos.</span></label>

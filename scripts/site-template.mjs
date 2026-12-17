@@ -21,7 +21,7 @@ const activeSection = (route) => {
   if (route.startsWith('/darbai/')) return 'work';
   if (route === '/apie/') return 'about';
   if (route === '/kontaktai/') return 'contact';
-  if (route.startsWith('/zinios/')) return 'knowledge';
+  if (route.startsWith('/naudingi-patarimai/')) return 'knowledge';
   return '';
 };
 
@@ -30,46 +30,101 @@ const navLink = (href, label, key, active) => `<a href="${href}"${key === active
 const header = (route) => {
   const active = activeSection(route);
   const contactHref = route === '/kontaktai/' ? '#kontaktine-forma' : '/kontaktai/';
-  return `<header class="site-header" data-header>
+  const links = [
+    ['/paslaugos/', 'Paslaugos', 'services'],
+    ['/verslo-procesu-automatizavimas/', 'Automatizacijos', 'automation'],
+    ['/darbai/', 'Portfolio', 'work'],
+    ['/apie/', 'Apie', 'about'],
+    ['/#atsiliepimai', 'Atsiliepimai', 'reviews'],
+    ['/naudingi-patarimai/', 'Naudingi patarimai', 'knowledge']
+  ];
+  const mobileLinks = [...links, [contactHref, 'Kontaktai', 'contact']];
+  return `<header class="site-header" id="top" data-header>
     <a class="brand" href="/" aria-label="empat.studio pradžia"><img src="/assets/logo-dark.svg" alt="empat.studio" width="150" height="50"></a>
     <nav class="desktop-nav" id="primary-navigation" aria-label="Pagrindinė navigacija">
-      ${navLink('/paslaugos/', 'Paslaugos', 'services', active)}
-      ${navLink('/verslo-procesu-automatizavimas/', 'Automatizacijos', 'automation', active)}
-      ${navLink('/darbai/', 'Portfolio', 'work', active)}
-      ${navLink('/apie/', 'Apie', 'about', active)}
-      <a class="mobile-nav-cta" href="${contactHref}">Aptarkime projektą</a>
+      ${links.map(args => navLink(...args, active)).join('\n      ')}
     </nav>
     <a class="button button-small header-cta" href="${contactHref}">Nemokamas pokalbis</a>
-    <button class="menu-toggle" type="button" aria-label="Atverti meniu" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle><span></span><span></span></button>
+    <button class="menu-toggle" type="button" aria-label="Atverti meniu" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobile-menu" data-menu-toggle><span></span><span></span></button>
+    <dialog class="mobile-menu" id="mobile-menu" aria-label="Svetainės meniu">
+      <div class="mobile-menu-inner">
+        <div class="mobile-menu-top">
+          <span>Pasikalbėkime<br>apie tavo idėją</span>
+          <a href="/" aria-label="empat.studio pradžia"><img src="/assets/empat-studio-light.png" alt="empat.studio" width="95" height="34"></a>
+          <button type="button" aria-label="Uždaryti meniu" data-menu-close autofocus></button>
+        </div>
+        <nav aria-label="Pagrindinė navigacija">
+          ${mobileLinks.map(([href, label, key], i) => navLink(href, `<span aria-hidden="true">0${i + 1}</span><span>${label}</span>`, key, active)).join('\n          ')}
+        </nav>
+        <div class="mobile-menu-bottom">
+          <div>
+            <a href="mailto:info.empatstudio@gmail.com">info.empatstudio@gmail.com</a>
+            <a href="tel:+37060824275">+370 608 24275</a>
+          </div>
+          <div>
+            <a href="https://www.instagram.com/auguste.buineviciute/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://lt.linkedin.com/in/auguste-buineviciute" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://www.facebook.com/empatstudio/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          </div>
+        </div>
+      </div>
+    </dialog>
   </header>`;
 };
 
+const footerArrow = '<svg aria-hidden="true" viewBox="0 0 32 32" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 27 27 5M6 5h21v21"/></svg>';
+
 const footer = (route) => {
   const active = activeSection(route);
-  return `<footer class="site-footer">
-    <a class="brand" href="/" aria-label="empat.studio pradžia"><img src="/assets/logo-light.svg" alt="empat.studio" width="150" height="50"></a>
-    <nav aria-label="Apatinė navigacija">
-      ${navLink('/paslaugos/', 'Paslaugos', 'services', active)}
-      ${navLink('/verslo-procesu-automatizavimas/', 'Automatizacijos', 'automation', active)}
-      ${navLink('/marketingo-paslaugos/', 'Marketingas', 'marketing', active)}
-      ${navLink('/darbai/', 'Portfolio', 'work', active)}
-      ${navLink('/apie/', 'Apie', 'about', active)}
-      ${navLink('/zinios/', 'Naudingi patarimai', 'knowledge', active)}
-      ${navLink('/kontaktai/', 'Kontaktai', 'contact', active)}
-      <a href="/privatumo-politika/">Privatumas</a>
-      ${ga4Id ? '<button class="analytics-settings" type="button" data-analytics-settings>Analitikos nustatymai</button>' : ''}
-    </nav>
-    <address class="footer-contact" aria-label="Kontaktai">
-      <a href="mailto:info.empatstudio@gmail.com">info.empatstudio@gmail.com</a>
-      <a href="tel:+37060824275">+370 608 24275</a>
-    </address>
-    <small>© 2026 empat.studio</small>
+  const contactHref = route === '/' || route === '/kontaktai/' ? '#kontaktine-forma' : '/kontaktai/';
+  return `<footer class="site-footer" id="poraste">
+    <div class="footer-top">
+      <a href="/" aria-label="empat.studio pradžia"><img src="/assets/empat-studio-light.png" alt="empat.studio" width="119" height="43"></a>
+      <a class="footer-up" href="#top">Į viršų ${footerArrow}</a>
+    </div>
+    <a class="footer-invite" href="${contactHref}">
+      Pasikalbam?
+      <span class="footer-flower" aria-hidden="true">${footerArrow}</span>
+    </a>
+    <div class="footer-columns">
+      <div class="footer-contact">
+        <h2>Kontaktai</h2>
+        <address>
+          <a href="mailto:info.empatstudio@gmail.com">info.empatstudio@gmail.com</a>
+          <a href="tel:+37060824275">+370 608 24275</a>
+        </address>
+      </div>
+      <nav class="footer-studio" aria-label="Apatinė navigacija">
+        <h2>Studija</h2>
+        <div>
+          ${navLink('/apie/', 'Apie mus', 'about', active)}
+          ${navLink('/darbai/', 'Portfolio', 'work', active)}
+          ${navLink('/paslaugos/', 'Paslaugos', 'services', active)}
+          ${navLink('/naudingi-patarimai/', 'Naudingi patarimai', 'knowledge', active)}
+          ${navLink('/marketingo-paslaugos/', 'Marketingas', 'marketing', active)}
+          ${navLink('/verslo-procesu-automatizavimas/', 'Automatizacijos', 'automation', active)}
+        </div>
+      </nav>
+      <div class="footer-social">
+        <h2>Susitikime ir čia</h2>
+        <div>
+          <a href="https://www.instagram.com/auguste.buineviciute/" target="_blank" rel="noopener noreferrer">Instagram ${footerArrow}</a>
+          <a href="https://lt.linkedin.com/in/auguste-buineviciute" target="_blank" rel="noopener noreferrer">LinkedIn ${footerArrow}</a>
+          <a href="https://www.facebook.com/empatstudio/" target="_blank" rel="noopener noreferrer">Facebook ${footerArrow}</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <small>© 2026 empat.studio</small>
+      <a href="/privatumo-politika/">Privatumo politika</a>
+      ${ga4Id ? '<button class="analytics-settings" type="button" data-analytics-settings>Slapukų nustatymai</button>' : ''}
+    </div>
   </footer>`;
 };
 
 const serviceProof = (proof) => `<section class="service-testimonial section" aria-labelledby="service-review-title">
   <div class="testimonial-copy"><span class="eyebrow">Bendradarbiavimo patirtis</span><h2 id="service-review-title">Svarbu ne tik rezultatas, bet ir <em>kaip iki jo ateiname.</em></h2>${proof.related ? `<a class="text-link service-related-link" href="${proof.related.href}">${proof.related.label} →</a>` : ''}</div>
-  <blockquote><div class="review-stars" aria-label="5 iš 5 žvaigždučių">★★★★★</div><p>„${proof.quote}“</p><footer>${proof.author} · ${proof.company}</footer><a class="button button-outline" href="https://www.facebook.com/empatstudio/reviews/" target="_blank" rel="noopener noreferrer">Daugiau atsiliepimų ↗</a></blockquote>
+  <blockquote><div class="review-stars" aria-label="5 iš 5 žvaigždučių">★★★★★</div><p>„${proof.quote}“</p><footer>${proof.author} – ${proof.company}</footer><a class="button button-outline" href="https://www.facebook.com/empatstudio/reviews/" target="_blank" rel="noopener noreferrer">Daugiau atsiliepimų ↗</a></blockquote>
 </section>`;
 
 const breadcrumbSchema = (page) => {

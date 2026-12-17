@@ -4,5 +4,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/zinios/", "destination": "/naudingi-patarimai/", "permanent": true },
+    { "source": "/zinios/:article/", "destination": "/naudingi-patarimai/:article/", "permanent": true }
+  ]
 }

@@ -1,36 +1,34 @@
 const toggle = document.querySelector('[data-menu-toggle]');
-const nav = document.querySelector('.desktop-nav');
-const header = document.querySelector('[data-header]');
+const menu = document.getElementById('mobile-menu');
 
-const setMenuOpen = (open, returnFocus = false) => {
-  if (!toggle || !nav) return;
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Uždaryti meniu' : 'Atverti meniu');
-  nav.classList.toggle('is-open', open);
-  document.body.classList.toggle('menu-open', open);
-  if (open) nav.querySelector('a')?.focus();
-  else if (returnFocus) toggle.focus();
-};
-
-toggle?.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-
-nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-  setMenuOpen(false);
-}));
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') setMenuOpen(false, true);
-});
-
-document.addEventListener('click', (event) => {
-  if (toggle?.getAttribute('aria-expanded') === 'true' && header && !header.contains(event.target)) setMenuOpen(false);
-});
-
-window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => {
-  if (event.matches) setMenuOpen(false);
-});
+if (menu && toggle) {
+  toggle.addEventListener('click', () => {
+    menu.showModal();
+    menu.scrollTop = 0;
+    toggle.setAttribute('aria-expanded', 'true');
+  });
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a, [data-menu-close]')) menu.close();
+  });
+  menu.addEventListener('close', () => toggle.setAttribute('aria-expanded', 'false'));
+  window.matchMedia('(min-width: 901px)').addEventListener('change', event => {
+    if (event.matches && menu.open) menu.close();
+  });
+}
 
 document.querySelectorAll('.contact-form').forEach(form => {
+  const service = form.elements.namedItem('paslauga');
+  const message = form.elements.namedItem('zinute');
+  if (service && message && service.querySelector('[data-prompt]')) {
+    const defaultPrompt = message.placeholder;
+    const updatePrompt = () => {
+      message.placeholder = service.selectedOptions[0]?.dataset.prompt || defaultPrompt;
+    };
+    service.addEventListener('change', updatePrompt);
+    window.addEventListener('pageshow', updatePrompt);
+    updatePrompt();
+  }
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const button = form.querySelector('[type="submit"]');
@@ -118,6 +116,32 @@ if (zoomLinks.length && typeof HTMLDialogElement !== 'undefined') {
     document.body.classList.remove('case-lightbox-open');
     opener?.focus({ preventScroll: true });
   });
+}
+
+const topicFilters = document.querySelector('.topic-filters');
+if (topicFilters) {
+  const buttons = [...topicFilters.querySelectorAll('[data-topic-filter]')];
+  const articles = [...document.querySelectorAll('[data-topic]')];
+  const results = document.querySelector('[data-topic-results]');
+  const applyTopic = () => {
+    const current = buttons.find(button => button.dataset.topicFilter === location.hash.slice(1)) || buttons[0];
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button === current)));
+    const topic = current.dataset.topicFilter;
+    articles.forEach(article => {
+      article.hidden = topic !== 'visi' && article.dataset.topic !== topic;
+    });
+    results.textContent = 'Straipsnių skaičius: ' + articles.filter(article => !article.hidden).length;
+  };
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const topic = button.dataset.topicFilter;
+    const hash = topic === 'visi' ? '' : '#' + topic;
+    if (hash !== location.hash) history.pushState(null, '', location.pathname + location.search + hash);
+    applyTopic();
+  }));
+  window.addEventListener('hashchange', applyTopic);
+  window.addEventListener('pageshow', applyTopic);
+  applyTopic();
+  topicFilters.hidden = false;
 }
 
 const portfolioFilters = document.querySelector('[data-portfolio-filters]');
@@ -223,7 +247,13 @@ if (reviewCarousel) {
       || reviewCarousel.matches(':focus-within')
     ) return;
     stopAutoplay();
-    autoplayTimer = window.setInterval(() => showReview(currentIndex + 1), 18000);
+    autoplayTimer = window.setInterval(() => {
+      // Changing the active quote can change the page height. Keep the reader's place.
+      const bounds = track.getBoundingClientRect();
+      if (bounds.top >= 0 && bounds.bottom <= window.innerHeight && !menu?.open) {
+        showReview(currentIndex + 1);
+      }
+    }, 18000);
   };
   const changeReview = (index) => {
     showReview(index);
