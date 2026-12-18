@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="508" viewBox="0 0 640 508" fill="none">
+  <defs>
+    <linearGradient id="sky" x2=".95" y2="1">
+      <stop stop-color="#faf9ff"/>
+      <stop offset=".48" stop-color="#e7e1ff"/>
+      <stop offset="1" stop-color="#b1a1ff"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1=".45" x2=".96" y2=".6">
+      <stop stop-color="#a491ff"/>
+      <stop offset=".05" stop-color="#8566fb"/>
+      <stop offset=".4" stop-color="#673de6"/>
+      <stop offset=".49" stop-color="#7547fc"/>
+      <stop offset=".56" stop-color="#4118af"/>
+      <stop offset=".92" stop-color="#240c75"/>
+      <stop offset="1" stop-color="#5029ce"/>
+    </linearGradient>
+    <linearGradient id="lid" x1=".2" y1=".1" x2=".8" y2=".9">
+      <stop stop-color="#c5b7ff"/>
+      <stop offset=".38" stop-color="#987aff"/>
+      <stop offset="1" stop-color="#6437e8"/>
+    </linearGradient>
+    <linearGradient id="shine" x1=".25" y1="0" x2=".7" y2="1">
+      <stop stop-color="white"/>
+      <stop offset=".52" stop-color="#f0edff"/>
+      <stop offset="1" stop-color="#a38dff"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".02" y1=".3" x2=".96" y2=".7">
+      <stop stop-color="white" stop-opacity=".85"/>
+      <stop offset=".38" stop-color="white" stop-opacity=".24"/>
+      <stop offset=".59" stop-color="white" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#e8e4ff" stop-opacity=".58"/>
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-100%" width="220%" height="300%">
+      <feGaussianBlur stdDeviation="17"/>
+    </filter>
+    <filter id="glow" x="-50%" y="-100%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <path id="tile" d="M-163-11-23-81Q0-92 23-81L163-11Q185 0 163 11L23 81Q0 92-23 81L-163 11Q-185 0-163-11Z"/>
+    <path id="lip" d="M-174 0Q-174 6-163 11L-23 81Q0 92 23 81L163 11Q174 6 174 0"/>
+    <path id="side" d="M-174 0V43Q-174 49-163 54L-23 124Q0 135 23 124L163 54Q174 49 174 43V0"/>
+    <path id="vents" d="M0 0v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15"/>
+    <g id="server" stroke-linecap="round">
+      <use href="#side" fill="url(#face)"/>
+      <use href="#lip" y="41" stroke="#29117d" stroke-width="3" opacity=".35"/>
+      <use href="#lip" y="38" stroke="#b09bff" opacity=".55"/>
+      <use href="#tile" fill="url(#lid)" stroke="#dcd3ff" stroke-width="1.5"/>
+      <use href="#lip" y="2" stroke="white" opacity=".5"/>
+      <g transform="translate(-147 33) skewY(26.565)">
+        <rect width="75" height="12" rx="6" fill="#32158e" stroke="#b198ff"/>
+        <path d="M7 6H49" stroke="#d9ceff" stroke-width="7" filter="url(#glow)"/>
+        <path d="M7 6H49" stroke="white" stroke-width="3.5"/>
+        <path d="M95 6h4m9 0h4" stroke="#eeeaff" stroke-width="5"/>
+      </g>
+      <g transform="translate(39 86) skewY(-26.565)">
+        <use href="#vents" x="1" y="1" stroke="#896aff" stroke-width="3" opacity=".65"/>
+        <use href="#vents" stroke="#1b075f" stroke-width="3"/>
+      </g>
+    </g>
+    <g id="joint">
+      <use href="#side" fill="#290684" transform="translate(0 14) scale(.93 .9)"/>
+      <use href="#lip" transform="translate(0 49) scale(.93)" stroke="#ccbfff" stroke-width="9" filter="url(#glow)"/>
+      <use href="#lip" transform="translate(0 49) scale(.93)" stroke="white" stroke-width="2.5"/>
+    </g>
+    <g id="pin">
+      <ellipse rx="12" ry="6" fill="#ded6ff" stroke="white" stroke-width="2"/>
+      <ellipse rx="6" ry="3" fill="#673de6"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v508H0z"/>
+  <g stroke="white" stroke-width="2" stroke-linejoin="round" opacity=".8">
+    <path d="m-20 447 115-58v-57l184-92M-20 475l145-73v-58l187-93M55 516l198-99 103 51 142-71 179 89"/>
+    <path d="M-30 248 145 336M-20 224l70 35 50-25 128 64M-20 196l70 35 50-25 154 77"/>
+    <path d="m395 224 147-74 59 30 88-44M420 237l122-61 59 30 88-44M411 193l177-89"/>
+    <path d="M467 331l213-107M494 348l88-44 97 49M445 395l107-54 111 56M183 535l137-69 145 73"/>
+  </g>
+  <use href="#pin" x="100" y="206"/>
+  <use href="#pin" x="95" y="389"/>
+  <use href="#pin" x="542" y="150"/>
+  <use href="#pin" x="582" y="304"/>
+  <use href="#pin" x="588" y="104"/>
+  <g transform="translate(337 190)">
+    <use href="#tile" fill="#3c19ae" opacity=".45" filter="url(#soft)" transform="translate(10 201) scale(1.09)"/>
+    <use href="#tile" y="189" fill="#421cae" opacity=".65" filter="url(#soft)"/>
+    <use href="#server" y="136"/>
+    <use href="#joint" y="68"/>
+    <use href="#server" y="68"/>
+    <use href="#joint"/>
+    <use href="#server"/>
+    <use href="#tile" fill="url(#glass)" stroke="url(#shine)" stroke-width="2"/>
+    <use href="#tile" transform="scale(.91)" stroke="#fff" opacity=".38"/>
+    <g transform="scale(1 .60)" stroke-linecap="round" stroke-width="6">
+      <circle r="65" stroke="#673de6" fill="#673de6" opacity=".28" filter="url(#glow)" cy="7"/>
+      <g stroke="white">
+        <circle r="65"/>
+        <ellipse rx="30" ry="65"/>
+        <path d="M-64 0H64M-55-34Q0-22 55-34M-55 34Q0 22 55 34"/>
+      </g>
+    </g>
+  </g>
+</svg>
