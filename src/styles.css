@@ -582,10 +582,12 @@
 .fanu-final-cta .button{background:var(--fanu-lime);border-color:var(--fanu-lime);color:var(--fanu-navy)}
 .project-cover-fanu{background:#fff}.project-card-link .project-cover-fanu img{object-fit:contain}
 .portfolio-feature-media--contain{display:block;height:250px;background:#fff;padding:16px}.portfolio-feature-media--contain img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
-.projects-four{grid-template-columns:repeat(2,1fr)}
+.projects-featured{grid-template-columns:repeat(2,1fr)}
+.project-card-link .project-cover-screen{height:auto;aspect-ratio:5/3}
+.project-card-link .project-cover-screen img{object-position:center top}
 @media(max-width:900px){.fanu-browser-grid{grid-template-columns:1fr}.fanu-browser-card-padel{margin-top:0}.fanu-products-grid{grid-template-columns:1fr}.fanu-product-photo{height:360px}}
 @media(max-width:700px){.fanu-logo-stack>div{min-height:105px;padding:17px}.fanu-logo-stack img{max-height:70px}.fanu-palette{grid-template-columns:1fr 1fr}.fanu-color{min-height:130px}.fanu-preview-nav span{display:none}.fanu-site-preview{height:390px}.fanu-product-photo{height:300px}.portfolio-feature-media--contain{height:210px}}
-@media(max-width:600px){.projects-four{grid-template-columns:1fr}.fanu-palette{grid-template-columns:1fr}.fanu-actions{align-items:stretch}.fanu-actions .button{width:100%}}
+@media(max-width:600px){.projects-featured{grid-template-columns:1fr}.fanu-palette{grid-template-columns:1fr}.fanu-actions{align-items:stretch}.fanu-actions .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.fanu-product-photo img{transition:none}}
 
 /* Miško paslaptis branding and WordPress shop case study */
