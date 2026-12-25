@@ -874,6 +874,9 @@
 .portfolio-card-media{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--paper)}
 .portfolio-card-media>img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
 .portfolio-card-link:hover .portfolio-card-media>img{transform:scale(1.025)}
+.portfolio-grid .portfolio-card-media{aspect-ratio:5/3;flex:none;margin:clamp(10px,1vw,12px);margin-bottom:0}
+.portfolio-grid .portfolio-card-media>img{object-position:center top}
+.portfolio-grid .portfolio-card-link:hover .portfolio-card-media>img{transform:none}
 .portfolio-card-media--contain{padding:20px;background:var(--white)}
 .portfolio-card-media--contain>img{object-fit:contain}
 .portfolio-card-media--geras>img{object-position:63% center}
