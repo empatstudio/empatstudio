@@ -854,18 +854,18 @@
 @media(max-width:700px){.analytics-consent{flex-direction:column;align-items:stretch;gap:18px;bottom:8px;left:8px;right:8px;padding:20px;border-radius:22px}.analytics-consent-actions{flex-wrap:wrap}}
 
 /* The same top-aligned covers and captions appear in all three portfolio grids. */
-.work-index-page,.case-compact,.work.section{
+.work-index-page,.tips-index-page,.case-compact,.work.section{
   --portfolio-gutter:max(6%,calc((100% - 1210px)/2));
   --portfolio-space:clamp(54px,6.2vw,88px);
   --portfolio-soft:color-mix(in srgb,var(--forest) 10%,white);
 }
-.work-index-page,.case-compact{background:radial-gradient(ellipse 52% 710px at 85% 130px,#434f3f24,transparent),var(--paper)}
-.work-index-page .site-header,.case-compact .site-header{position:relative}
+.work-index-page,.tips-index-page,.case-compact{background:radial-gradient(ellipse 52% 710px at 85% 130px,#434f3f24,transparent),var(--paper)}
+.work-index-page .site-header,.tips-index-page .site-header,.case-compact .site-header{position:relative}
 .portfolio-title{padding:clamp(26px,4vw,62px) var(--portfolio-gutter) clamp(38px,5vw,68px)}
 .portfolio-title h1,.case-compact .case-hero h1{font-size:clamp(2.6rem,5vw,4.7rem);line-height:1.07;letter-spacing:-.055em;max-width:none;text-wrap:balance}
 .portfolio-title h1{margin:0}
 .portfolio-title em,.case-compact main :is(h1,h2) em{font-weight:400;color:var(--forest)}
-.portfolio-index{background:white;padding:clamp(30px,3.8vw,52px) var(--portfolio-gutter) var(--portfolio-space)}
+.portfolio-index,.knowledge-page{background:white;padding:clamp(30px,3.8vw,52px) var(--portfolio-gutter) var(--portfolio-space)}
 .portfolio-filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:42px}
 .portfolio-filter{border:0;cursor:pointer;font:inherit;color:var(--forest);background:var(--portfolio-soft);border-radius:99px;font-size:.91rem;min-height:44px;padding:9px 18px;font-weight:500}
 .portfolio-filter span{margin-left:6px;font-size:.78rem}
@@ -878,6 +878,13 @@
 .portfolio-filter:focus-visible,.portfolio-card-link:focus-visible{outline:3px solid var(--forest);outline-offset:4px}
 .portfolio-card-media{display:block;aspect-ratio:5/3;overflow:hidden;border-radius:16px;background:var(--paper)}
 .portfolio-card-media>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+@media(prefers-reduced-motion:no-preference){
+  .portfolio-card-media>img{transition:filter .25s ease}
+}
+@media(hover:hover){
+  .portfolio-card-link:hover .portfolio-card-media>img{filter:brightness(.78)}
+}
+.portfolio-card-link:focus-visible .portfolio-card-media>img{filter:brightness(.78)}
 .portfolio-card-copy{position:relative;padding-right:25px;line-height:1.65}
 .portfolio-card-copy :is(h2,h3){margin:15px 0 4px;line-height:1.25;font-size:clamp(1.125rem,1.52vw,1.4rem);font-weight:600;letter-spacing:-.035em;text-wrap:balance}
 .portfolio-card-link:is(:hover,:focus-visible) :is(h2,h3){text-decoration:underline;text-underline-offset:.18em}
@@ -886,12 +893,12 @@
 .portfolio-card-cta{font-size:0;position:absolute;top:0;right:0}
 .portfolio-card-cta span{font-size:1.15rem;line-height:1.2}
 @media(min-width:761px) and (max-width:980px){
-  .work-index-page,.case-compact{--portfolio-gutter:4.5%}
+  .work-index-page,.tips-index-page,.case-compact{--portfolio-gutter:4.5%}
   .portfolio-grid{column-gap:20px}
 }
 @media(max-width:900px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
-  .work-index-page,.case-compact{--portfolio-space:44px}
+  .work-index-page,.tips-index-page,.case-compact{--portfolio-space:44px}
   .portfolio-grid{grid-template-columns:minmax(0,1fr);gap:30px}
   .portfolio-card-copy :is(h2,h3){font-size:1.25rem;margin-top:12px}
   .portfolio-filters{gap:8px;margin-bottom:30px}
@@ -1119,21 +1126,19 @@
 
 /* Topic filters */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.topic-filters{margin-bottom:34px}
-.portfolio-filters[hidden],:where(body:not(.home-page)) .knowledge-grid article[hidden]{display:none}
+.portfolio-filters[hidden],.topic-grid article[hidden]{display:none}
 :where(body:not(.home-page)) .knowledge-grid article{min-width:0;border-radius:24px}
 :where(body:not(.home-page)) .knowledge-grid h2{font-size:clamp(1.32rem,1.8vw,1.62rem);letter-spacing:-.025em;line-height:1.2;margin:24px 0 14px}
 :where(body:not(.home-page)) .knowledge-grid a:hover{text-decoration:underline}
 :where(body:not(.home-page)) .knowledge-grid p{margin-bottom:24px}
-.knowledge-page .knowledge-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr))}
-.knowledge-page article{max-width:600px}
-.knowledge-page .subhero h1{word-spacing:.06em}
-@media(max-width:600px){
-  .topic-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:24px}
-  .topic-filters button{justify-content:center;padding-inline:5px}
-}
-@media(max-width:360px){
-  .topic-filters button{font-size:.7rem;padding-inline:3px}
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(38px,5vw,68px) 7%}
+.topic-grid .eyebrow{display:block;letter-spacing:.08em;font-size:.74rem;line-height:1.45;font-weight:600}
+.topic-grid h2{margin:12px 0 0;font-size:clamp(1.35rem,2.1vw,1.9rem);line-height:1.23;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+.topic-grid h2 span{color:var(--forest)}
+.topic-grid a{color:var(--ink);text-decoration:none}
+.topic-grid a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:760px){
+  .topic-grid{grid-template-columns:minmax(0,1fr);gap:38px}
 }
 
 /* Shared studio footer */
@@ -1218,12 +1223,12 @@ html:has(.mobile-menu[open]){overflow:hidden}
 .mobile-menu{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-height:none;max-width:none;margin:0;padding:0;border:0;background:var(--forest);color:var(--white);overflow:auto;overscroll-behavior:contain}
 .mobile-menu::backdrop{background:var(--forest)}
 .mobile-menu-inner{display:flex;flex-direction:column;min-height:100%;gap:clamp(28px,6dvh,80px);padding:max(18px,env(safe-area-inset-top)) 5.6vw max(28px,env(safe-area-inset-bottom))}
-.mobile-menu-top,.mobile-menu-top>span,.mobile-menu nav a,.mobile-menu summary{display:flex;align-items:center}
+.mobile-menu-top,.mobile-menu-contact,.mobile-menu nav a,.mobile-menu summary{display:flex;align-items:center}
 .mobile-menu a{color:inherit;text-decoration:none}
 .mobile-menu :focus-visible{outline:2px solid var(--sand);outline-offset:3px}
 .mobile-menu-top{gap:clamp(10px,4vw,36px)}
-.mobile-menu-top>span{gap:10px;font-size:clamp(.68rem,2.9vw,.88rem);line-height:1.28;margin-right:auto}
-.mobile-menu-top>span::before{content:"";width:clamp(26px,7vw,40px);aspect-ratio:1;border-radius:20%;background:url('/assets/organic-sand.svg') 71.5% 16.25% / 227% auto no-repeat}
+.mobile-menu-contact{min-height:44px;gap:10px;font-size:clamp(.68rem,2.9vw,.88rem);line-height:1.28;margin-right:auto}
+.mobile-menu-contact::before{content:"";width:clamp(26px,7vw,40px);aspect-ratio:1;border-radius:20%;background:url('/assets/organic-sand.svg') 71.5% 16.25% / 227% auto no-repeat}
 .mobile-menu-top img{width:clamp(70px,21vw,104px);height:auto}
 .mobile-menu-top button{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:none;background:none;cursor:pointer;color:inherit}
 .mobile-menu-top button::before,.mobile-menu-top button::after{content:"";grid-area:1/1;width:42px;height:1.5px;background:currentColor;transform:rotate(45deg)}

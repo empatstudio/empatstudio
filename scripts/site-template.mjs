@@ -65,7 +65,7 @@ const header = (route) => {
     <dialog class="mobile-menu" id="mobile-menu" aria-label="Svetainės meniu">
       <div class="mobile-menu-inner">
         <div class="mobile-menu-top">
-          <span>Pasikalbėkime<br>apie tavo idėją</span>
+          <a class="mobile-menu-contact" href="${contactHref}">Pasikalbėkime<br>apie tavo idėją</a>
           <a href="/" aria-label="empat.studio pradžia"><img src="/assets/empat-studio-light.png" alt="empat.studio" width="95" height="34"></a>
           <button type="button" aria-label="Uždaryti meniu" data-menu-close autofocus></button>
         </div>
