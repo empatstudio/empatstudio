@@ -32,6 +32,7 @@ const pages = [
   { source: 'reels-kurimas.html', target: 'reels-kurimas/index.html', route: '/reels-kurimas/', label: 'Reels kūrimas', parent: marketingParent, proof: reviews.mytravis },
   { source: 'lead-generation.html', target: 'lead-generation/index.html', route: '/lead-generation/', label: 'Lead generation', parent: marketingParent, proof: reviews.mytravis },
   { source: 'darbai.html', target: 'darbai/index.html', route: '/darbai/', label: 'Portfolio' },
+  { source: '1111-resort-spa.html', target: 'darbai/1111-resort-spa/index.html', route: '/darbai/1111-resort-spa/', label: '11:11 Resort & SPA', parent: workParent, shareImage: '/assets/projects/1111-resort-spa/homepage-scroll-poster.webp' },
   { source: 'satavi.html', target: 'darbai/satavi/index.html', route: '/darbai/satavi/', label: 'Satavi', parent: workParent, shareImage: '/assets/projects/satavi/homepage.webp' },
   { source: 'ldc-jh.html', target: 'darbai/ldc-jh/index.html', route: '/darbai/ldc-jh/', label: 'Teisės ir demokratijos centras', parent: workParent, shareImage: '/assets/projects/ldc-jh/homepage.jpg' },
   { source: 'voverytes-butikelis.html', target: 'darbai/voverytes-butikelis/index.html', route: '/darbai/voverytes-butikelis/', label: 'Voverytės butikėlis', parent: workParent, shareImage: '/assets/projects/voverytes-butikelis/storefront.jpg' },
