@@ -32,6 +32,8 @@ const pages = [
   { source: 'reels-kurimas.html', target: 'reels-kurimas/index.html', route: '/reels-kurimas/', label: 'Reels kūrimas', parent: marketingParent, proof: reviews.mytravis },
   { source: 'lead-generation.html', target: 'lead-generation/index.html', route: '/lead-generation/', label: 'Lead generation', parent: marketingParent, proof: reviews.mytravis },
   { source: 'darbai.html', target: 'darbai/index.html', route: '/darbai/', label: 'Portfolio' },
+  { source: 'cellia.html', target: 'darbai/cellia/index.html', route: '/darbai/cellia/', label: 'Cellia', parent: workParent, shareImage: '/assets/projects/cellia/homepage-scroll-poster.webp' },
+  { source: 'heritage-sight.html', target: 'darbai/heritage-sight/index.html', route: '/darbai/heritage-sight/', label: 'Heritage Sight', parent: workParent, shareImage: '/assets/projects/heritage-sight/homepage-scroll-poster.webp' },
   { source: 'apsvietimo-projektavimas.html', target: 'darbai/apsvietimo-projektavimas/index.html', route: '/darbai/apsvietimo-projektavimas/', label: 'Apšvietimo projektavimas', parent: workParent, shareImage: '/assets/projects/apsvietimo-projektavimas/homepage-scroll-poster.webp' },
   { source: 'pocomas.html', target: 'darbai/pocomas/index.html', route: '/darbai/pocomas/', label: 'Pocomás', parent: workParent, shareImage: '/assets/projects/pocomas/homepage-scroll-poster.webp' },
   { source: 'lavender-resort.html', target: 'darbai/lavender-resort/index.html', route: '/darbai/lavender-resort/', label: 'Lavender Resort', parent: workParent, shareImage: '/assets/projects/lavender-resort/homepage-scroll-poster.webp' },
