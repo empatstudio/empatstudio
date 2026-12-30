@@ -32,6 +32,7 @@ const pages = [
   { source: 'reels-kurimas.html', target: 'reels-kurimas/index.html', route: '/reels-kurimas/', label: 'Reels kūrimas', parent: marketingParent, proof: reviews.mytravis },
   { source: 'lead-generation.html', target: 'lead-generation/index.html', route: '/lead-generation/', label: 'Lead generation', parent: marketingParent, proof: reviews.mytravis },
   { source: 'darbai.html', target: 'darbai/index.html', route: '/darbai/', label: 'Portfolio' },
+  { source: 'mateo-hipnoze.html', target: 'darbai/mateo-hipnoze/index.html', route: '/darbai/mateo-hipnoze/', label: 'Mateo hipnoterapija', parent: workParent, shareImage: '/assets/projects/mateo-hipnoze/homepage-scroll-poster.webp' },
   { source: 'sapnas.html', target: 'darbai/sapnas/index.html', route: '/darbai/sapnas/', label: 'Sapnas.eu', parent: workParent, shareImage: '/assets/projects/sapnas/homepage-scroll-poster.webp' },
   { source: 'moters-akademija.html', target: 'darbai/moters-akademija/index.html', route: '/darbai/moters-akademija/', label: 'Moters akademija', parent: workParent, shareImage: '/assets/projects/moters-akademija/homepage-scroll-poster.webp' },
   { source: '1111-resort-spa.html', target: 'darbai/1111-resort-spa/index.html', route: '/darbai/1111-resort-spa/', label: '11:11 Resort & SPA', parent: workParent, shareImage: '/assets/projects/1111-resort-spa/homepage-scroll-poster.webp' },
