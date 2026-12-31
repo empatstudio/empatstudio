@@ -23,6 +23,7 @@ for (const file of files) {
   if (extname(file) !== '.html') continue;
   const isDetail = /[\\/](?:darbai|naudingi-patarimai)[\\/][^\\/]+[\\/]index\.html$/.test(file);
   const checks = [
+    ['portfolio previews', /data-card-preview="\/assets\/projects\/[^"]+\.mp4"/g, count(html, /class="portfolio-card-link"/g)],
     ['breadcrumbs', /class="breadcrumb"/g, Number(isDetail)],
     ['breadcrumb schema', /"@type":\s*"BreadcrumbList"/g, Number(isDetail)],
     ['service menus', /<details class="service-menu\b/g, 2],
@@ -68,7 +69,7 @@ for (const file of files) {
     try { JSON.parse(match[1]); } catch (error) { issues.push(`${label}: invalid JSON-LD (${error.message})`); }
   }
 
-  for (const match of html.matchAll(/(?:href|src)="(\/[^"#?]*)/gi)) {
+  for (const match of html.matchAll(/(?:href|src|data-card-preview)="(\/[^"#?]*)/gi)) {
     const url = match[1];
     const target = url.endsWith('/') ? join(dist, url, 'index.html') : join(dist, url);
     try { await access(target); } catch { issues.push(`${label}: missing internal target ${url}`); }

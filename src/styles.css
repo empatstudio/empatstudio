@@ -876,10 +876,13 @@
 .portfolio-card[hidden]{display:none}
 .portfolio-card-link{display:block;color:var(--ink);text-decoration:none}
 .portfolio-filter:focus-visible,.portfolio-card-link:focus-visible{outline:3px solid var(--forest);outline-offset:4px}
-.portfolio-card-media{display:block;aspect-ratio:5/3;overflow:hidden;border-radius:16px;background:var(--paper)}
-.portfolio-card-media>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.portfolio-card-media{position:relative;display:block;aspect-ratio:5/3;overflow:hidden;border-radius:16px;background:var(--paper)}
+.portfolio-card-media>:is(img,video){display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.portfolio-card-media>video{position:absolute;inset:0;pointer-events:none;opacity:0}
+.portfolio-card-media>video.is-playing{opacity:1}
 @media(prefers-reduced-motion:no-preference){
   .portfolio-card-media>img{transition:filter .25s ease}
+  .portfolio-card-media>video{transition:opacity .2s ease}
 }
 @media(hover:hover){
   .portfolio-card-link:hover .portfolio-card-media>img{filter:brightness(.78)}

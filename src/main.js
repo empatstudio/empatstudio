@@ -60,10 +60,71 @@ document.querySelectorAll('.contact-form').forEach(form => {
   });
 });
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const reduceMotion = reducedMotion.matches;
+
+const previewLinks = document.querySelectorAll('[data-card-preview]');
+if (previewLinks.length) {
+  let activeLink;
+  let timer;
+  let video;
+
+  const stopPreview = () => {
+    clearTimeout(timer);
+    activeLink = null;
+    if (!video) return;
+    video.pause();
+    video.remove();
+    video.removeAttribute('src');
+    video.load();
+    video = null;
+  };
+
+  const startPreview = (link) => {
+    if (activeLink === link || reducedMotion.matches || navigator.connection?.saveData) return;
+    stopPreview();
+    activeLink = link;
+    // Avoid loading every recording the pointer crosses on its way to a card.
+    timer = setTimeout(() => {
+      const clip = document.createElement('video');
+      video = clip;
+      clip.muted = true;
+      clip.loop = true;
+      clip.playsInline = true;
+      clip.setAttribute('aria-hidden', 'true');
+      clip.addEventListener('playing', () => clip.classList.add('is-playing'), { once: true });
+      clip.src = link.dataset.cardPreview;
+      link.querySelector('.portfolio-card-media').append(clip);
+      clip.play().catch(() => {
+        if (video === clip) stopPreview();
+      });
+    }, 120);
+  };
+
+  previewLinks.forEach(link => {
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') startPreview(link);
+    });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) startPreview(link);
+    });
+    const leave = () => { if (activeLink === link) stopPreview(); };
+    link.addEventListener('pointerleave', leave);
+    link.addEventListener('blur', leave);
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) stopPreview();
+  });
+  window.addEventListener('pagehide', stopPreview);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopPreview();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') stopPreview();
+  });
+}
 
 if ('IntersectionObserver' in window) {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('video[data-scroll-preview]').forEach(scrollPreview => {
     let canStart = true;
     scrollPreview.addEventListener('play', () => { canStart = false; }, { once: true });

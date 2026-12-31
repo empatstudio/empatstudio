@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { renderPage } from './site-template.mjs';
@@ -83,13 +84,27 @@ const pages = [
   { source: 'aciu.html', target: 'aciu/index.html', route: '/aciu/', label: 'Ačiū' }
 ];
 
+// Use one preview per project everywhere its card appears. New projects can
+// use the full recording until a compact version is available.
+const previews = new Map();
+for (const { route, parent } of pages) {
+  if (parent !== workParent) continue;
+  const folder = route.replace('/darbai/', '/assets/projects/');
+  const compact = folder + 'card-preview.mp4';
+  previews.set(route, existsSync(resolve(root, 'public' + compact)) ? compact : folder + 'homepage-scroll.mp4');
+}
+
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 for (const page of pages) {
   const destination = resolve(out, page.target);
   await mkdir(resolve(destination, '..'), { recursive: true });
   const source = await readFile(resolve(root, page.source), 'utf8');
-  await writeFile(destination, renderPage(source, page));
+  const html = renderPage(source, page).replace(
+    /class="portfolio-card-link" href="([^"]+)"/g,
+    (link, route) => `${link} data-card-preview="${previews.get(route)}"`
+  );
+  await writeFile(destination, html);
 }
 await cp(resolve(root, 'src'), resolve(out, 'src'), { recursive: true });
 await cp(resolve(root, 'public'), out, { recursive: true });
